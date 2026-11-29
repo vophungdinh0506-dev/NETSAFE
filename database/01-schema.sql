@@ -1,4 +1,4 @@
-﻿/* =====================================================================
+/* =====================================================================
    SMART PARKING ITS — 01-schema.sql
    Quy ước:
    - Thời gian lưu theo UTC (SYSUTCDATETIME). Backend đổi sang giờ VN khi hiển thị/tính phí.
@@ -9,18 +9,18 @@ SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
 
-IF DB_ID(N'SmartParking') IS NULL
+IF DB_ID(N'SmartParking_Private') IS NULL
 BEGIN
-    CREATE DATABASE SmartParking;
+    CREATE DATABASE SmartParking_Private;
 END
 GO
 
-USE SmartParking;
+USE SmartParking_Private;
 GO
 
 IF OBJECT_ID(N'dbo.Users', N'U') IS NOT NULL
 BEGIN
-    RAISERROR(N'Database SmartParking đã có bảng. Dừng script để không ghi đè dữ liệu.', 16, 1);
+    RAISERROR(N'Database SmartParking_Private đã có bảng. Dừng script để không ghi đè dữ liệu.', 16, 1);
     SET NOEXEC ON;   -- bỏ qua toàn bộ phần còn lại của script
 END
 GO
