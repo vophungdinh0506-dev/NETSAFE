@@ -132,6 +132,9 @@ async function recognize({ buffer, mimetype, direction, userId }) {
     processingMs,
     imageUrl: `/api/images/recognitions/${saved.recognitionId}/original`,
     cropUrl: cropImagePath ? `/api/images/recognitions/${saved.recognitionId}/crop` : null,
+    vehicleTypeCode: ['CAR', 'MOTORBIKE'].includes(ai.body?.vehicle?.code) ? ai.body.vehicle.code : null,
+    vehicleTypeConfidence: Number.isFinite(Number(ai.body?.vehicle?.confidence))
+      ? Math.min(Math.max(Number(ai.body.vehicle.confidence), 0), 1) : null,
   };
 }
 

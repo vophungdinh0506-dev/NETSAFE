@@ -34,6 +34,7 @@ const intake = createImageIntake({
       candidatesEl: $('candidates'), plateInput: els.plate, onPick: suggestVehicleType,
     });
     suggestVehicleType(r.plate);
+    suggestVehicleTypeFromImage(r);
     els.plate.focus();
     els.plate.select();
     els.confirmForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -41,6 +42,41 @@ const intake = createImageIntake({
 });
 
 /** Gợi ý loại xe từ dạng biển số: 2 số + chữ + 1 số + 5 số (59-X1 123.45) chắc chắn là xe máy */
+
+function suggestVehicleTypeFromImage(result) {
+    // Lấy kết quả phân loại từ AI Python
+    const code = result?.vehicleTypeCode;
+    const confidence = Number(result?.vehicleTypeConfidence ?? 0);
+
+    // Chỉ tự chọn khi AI nhận diện đủ tin cậy
+    if (!['CAR', 'MOTORBIKE'].includes(code) || confidence < 0.45) {
+        return;
+    }
+
+    const radio = els.vehicleTypes.querySelector(
+        `input[data-code="${code}"]`
+    );
+
+    if (!radio) {
+        console.warn('Không tìm thấy loại xe:', code);
+        return;
+    }
+
+    radio.checked = true;
+
+    const name = code === 'CAR' ? 'ô tô' : 'xe máy';
+    const percent = Math.round(confidence * 100);
+
+    const note = document.createElement('p');
+    note.className = 'field__hint';
+    note.id = 'vehicle-ai-hint';
+    note.textContent =
+        `AI gợi ý: ${name} (${percent}%). Bạn có thể thay đổi nếu chưa chính xác.`;
+
+    document.getElementById('vehicle-ai-hint')?.remove();
+    els.vehicleTypes.insertAdjacentElement('afterend', note);
+}
+
 function suggestVehicleType(plate) {
   const p = (plate || '').toUpperCase().replace(/[\s.\-_]/g, '');
   if (!/^[0-9]{2}[A-ZĐ]{1,2}[0-9][0-9]{5}$/.test(p)) return;
@@ -67,6 +103,7 @@ function resetAll() {
   els.confirmForm.reset();
   els.confirmForm.hidden = true;
   els.btnConfirm.disabled = false;
+  document.getElementById('vehicle-ai-hint')?.remove();
   els.confirmError.hidden = true;
 }
 $('btn-reset').addEventListener('click', resetAll);
