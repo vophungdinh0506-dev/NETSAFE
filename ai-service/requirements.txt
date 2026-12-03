@@ -1,0 +1,10 @@
+# Python 3.10 – 3.13 (đã chạy thử 3.13). Cài: pip install -r requirements.txt
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+# Mô hình nhận diện biển số (YOLOv9 phát hiện vùng biển + OCR đọc ký tự), chạy CPU qua ONNX Runtime.
+# Kéo theo: onnxruntime, opencv-python-headless, numpy
+fast-alpr[onnx]>=0.4,<0.5
+
+# Phân loại phương tiện COCO (car, motorcycle); lần đầu tải trọng số yolov8n.pt.
+ultralytics>=8.3,<9
